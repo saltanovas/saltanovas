@@ -33,7 +33,7 @@ describe("Test Retryer", () => {
     expect(res).toStrictEqual({ data: "ok" });
   });
 
-  it("retryer should return value and have 2 retries", async () => {
+  it("retryer returns a value on the second attempt", async () => {
     let res = await retryer(fetcherFailOnSecondTry, {});
 
     expect(fetcherFailOnSecondTry).toBeCalledTimes(2);
@@ -41,11 +41,20 @@ describe("Test Retryer", () => {
   });
 
   it("retryer should throw specific error if maximum retries reached", async () => {
-    try {
-      await retryer(fetcherFail, {});
-    } catch (err) {
-      expect(fetcherFail).toBeCalledTimes(RETRIES + 1);
-      expect(err.message).toBe("Downtime due to GitHub API rate limiting");
-    }
+    await expect(retryer(fetcherFail, {})).rejects.toThrow(
+      "Downtime due to GitHub API rate limiting",
+    );
+    expect(fetcherFail).toBeCalledTimes(RETRIES);
+    expect(fetcherFail.mock.calls.map((call) => call[1])).toEqual([
+      "mock-one",
+      "mock-three",
+    ]);
+  });
+
+  it("preserves network errors without HTTP responses", async () => {
+    const timeout = new Error("timeout");
+    const request = jest.fn().mockRejectedValue(timeout);
+    await expect(retryer(request, {})).rejects.toBe(timeout);
+    expect(request).toHaveBeenCalledTimes(1);
   });
 });

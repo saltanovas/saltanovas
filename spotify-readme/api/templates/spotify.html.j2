@@ -151,16 +151,16 @@
                 <!-- Cover Image -->
                 <div class="mr-3 d-flex align-items-center">
                     <a {% if songURI %}href="{{ songURI | e }}"{% endif %} style="line-height: 0;">
-                        <img src="data:image/{{ imageType }};base64,{{ image }}" class="cover img-fluid rounded"></img>
+                        <img src="data:{{ imageType }};base64,{{ image }}" class="cover img-fluid rounded"></img>
                     </a>
                 </div>
                 <!-- Song Info -->
                 <div class="d-flex flex-column justify-content-center align-items-center">
                     <a {% if songURI %}href="{{ songURI | e }}"{% endif %} class="text-decoration-none">
-                        <div class="fw-semibold {{ 'text-white' if theme == 'dark' else 'text-dark' }} ellipsis">{{ songName }}</div>
+                        <div class="fw-semibold {{ 'text-white' if theme == 'dark' else 'text-dark' }} ellipsis">{{ songName | e }}</div>
                     </a>
                     <a {% if artistURI %}href="{{ artistURI | e }}"{% endif %} class="text-decoration-none">
-                        <div class="{{ 'text-muted-dark' if theme == 'dark' else 'text-muted-light' }} ellipsis">{{ artistName }}</div>
+                        <div class="{{ 'text-muted-dark' if theme == 'dark' else 'text-muted-light' }} ellipsis">{{ artistName | e }}</div>
                     </a>
                     {% if status %}
                     <div class="{{ 'text-white' if theme == 'dark' else 'text-dark' }}">{{ status }}</div>
