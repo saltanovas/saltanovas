@@ -97,6 +97,40 @@ afterEach(() => {
 });
 
 describe("Test /api/", () => {
+  it("serves cacheable pinboard data without profile or theme details", async () => {
+    const { req, res } = faker({ layout: "pinboard-data" }, data_stats);
+    await api(req, res);
+    expect(res.setHeader).toHaveBeenLastCalledWith(
+      "Content-Type",
+      "application/json",
+    );
+    expect(res.setHeader).toHaveBeenCalledWith(
+      "Cache-Control",
+      expect.stringContaining("s-maxage="),
+    );
+    const data = JSON.parse(res.send.mock.calls[0][0]);
+    expect(data.cells).toHaveLength(5);
+    expect(data.cells[0].value).toBe(stats.totalCommits);
+    expect(data.cells[0].dots.length).toBeGreaterThan(0);
+    expect(data.cells[4].value).toBe(stats.rank.level);
+  });
+
+  it.each(["light", "dark"])("renders the %s profile strip", async (theme) => {
+    const { req, res } = faker({ layout: "strip", theme }, data_stats);
+    await api(req, res);
+    const svg = new DOMParser().parseFromString(
+      res.send.mock.calls[0][0],
+      "image/svg+xml",
+    );
+    expect(svg.querySelector("parsererror")).toBeNull();
+    expect(svg.documentElement.getAttribute("viewBox")).toBe("0 0 370 100");
+    expect(svg.documentElement.textContent).toContain("EGO STATS");
+    expect(svg.documentElement.textContent).toContain(
+      String(stats.totalCommits),
+    );
+    expect(svg.documentElement.textContent).toContain(stats.rank.level);
+  });
+
   it("should test the request", async () => {
     const { req, res } = faker({}, data_stats);
 

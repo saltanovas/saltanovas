@@ -7,8 +7,10 @@
 <hr>
 
 <p align="center">
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://saltanovas-spotify.vercel.app/api/spotify?layout=profile&amp;theme=dark">
     <img width="900" alt="Runtime Tracks and Ego Stats — Spotify playback and GitHub activity" src="https://saltanovas-spotify.vercel.app/api/spotify?layout=profile&amp;theme=light">
+  </picture>
 </p>
 
 <hr>

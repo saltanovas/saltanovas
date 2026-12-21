@@ -28,7 +28,16 @@ class CardTests(TestCase):
         self.assertIn("Paused song", self.text)
         self.assertIn("Paused", self.text)
         self.assertNotIn(b"image/gif", result.data)
+        self.assertNotIn(b"@keyframes spin", result.data)
         self.assertFalse(self.root.findall(".//*[@class='bar']"))
+
+    def test_spinning_record_and_long_title(self):
+        title = "A very long song title with & and <brackets>"
+        result = self.card({"is_playing": True, "item": {"name": title}})
+        self.assertIn(title, self.text)
+        self.assertIn(b"@keyframes spin", result.data)
+        self.assertIn(b"prefers-reduced-motion", result.data)
+        self.assertIsNotNone(self.root.find(".//*[@class='song long']"))
 
     def test_history(self):
         self.card({}, {"items": [{"track": {"name": "Earlier"}}]})

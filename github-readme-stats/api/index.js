@@ -1,3 +1,4 @@
+import { pinboardData, renderStatsStrip } from "../src/cards/strip.js";
 import { renderStatsCard } from "../src/cards/stats.js";
 import { blacklist } from "../src/common/blacklist.js";
 import {
@@ -90,6 +91,15 @@ export default async (req, res) => {
       "Cache-Control",
       `max-age=${cacheSeconds}, s-maxage=${cacheSeconds}, stale-while-revalidate=${CONSTANTS.ONE_DAY}`,
     );
+
+    if (req.query.layout === "pinboard-data") {
+      res.setHeader("Content-Type", "application/json");
+      return res.send(JSON.stringify(pinboardData(stats)));
+    }
+
+    if (req.query.layout === "strip") {
+      return res.send(renderStatsStrip(stats, theme));
+    }
 
     return res.send(
       renderStatsCard(stats, {
