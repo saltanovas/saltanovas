@@ -1,5 +1,5 @@
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from xml.etree import ElementTree
 
 import requests
@@ -39,6 +39,7 @@ class ProfileTests(TestCase):
             },
         ):
             result = spotify.app.test_client().get("/api/spotify?" + query)
+        self.cache_control = result.headers["Cache-Control"]
         self.assertEqual(result.status_code, 200)
         return ElementTree.fromstring(result.data)
 
@@ -92,3 +93,42 @@ class ProfileTests(TestCase):
             self.assertEqual([base.get("fill") for base in bases], [surface, surface])
             self.assertEqual(root.find(".//*[@id='pinboard']/{*}g").get("fill"), ink)
             self.assertIn(ink, root.find("{*}style").text)
+
+    @patch("libs.spotify.pinboard.requests.get")
+    def test_cold_start_recovers_on_transient_failure(self, get):
+        for failure in (
+            requests.ReadTimeout(),
+            requests.HTTPError(response=Mock(status_code=503)),
+        ):
+            with self.subTest(failure=failure):
+                get.reset_mock()
+                self.board.board = None
+                self.board.refresh_at = 0
+                response = Mock()
+                response.json.return_value = BOARD
+                get.side_effect = [failure, response]
+                root = self.render()
+                self.assertIn("Rank B+", root.find(".//*[@id='stats-title']").text)
+                self.assertEqual(get.call_count, 2)
+                self.assertIn("s-maxage=20", self.cache_control)
+
+    @patch("libs.spotify.pinboard.requests.get")
+    def test_cold_outage_not_cached_and_next_refresh_recovers(self, get):
+        get.side_effect = requests.Timeout()
+        self.render()
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual(self.cache_control, "no-store")
+        self.render()
+        self.assertEqual(get.call_count, 2)
+        self.board.refresh_at = 0
+        get.side_effect = None
+        get.return_value.json.return_value = BOARD
+        root = self.render()
+        self.assertIn("Rank B+", root.find(".//*[@id='stats-title']").text)
+
+    @patch("libs.spotify.pinboard.requests.get")
+    def test_does_not_retry_rate_limit(self, get):
+        get.side_effect = requests.HTTPError(response=Mock(status_code=429))
+        self.render()
+        get.assert_called_once()
+        self.assertEqual(self.cache_control, "no-store")

@@ -97,6 +97,18 @@ afterEach(() => {
 });
 
 describe("Test /api/", () => {
+  it("does not cache upstream failures as successful pinboard data", async () => {
+    const { req, res } = faker({ layout: "pinboard-data" }, error);
+    await api(req, res);
+    expect(res.statusCode).toBe(503);
+    expect(res.setHeader).toHaveBeenCalledWith(
+      "Content-Type",
+      "application/json",
+    );
+    expect(res.setHeader).toHaveBeenCalledWith("Cache-Control", "no-store");
+    expect(JSON.parse(res.send.mock.calls[0][0])).toHaveProperty("error");
+  });
+
   it("serves cacheable pinboard data without profile or theme details", async () => {
     const { req, res } = faker({ layout: "pinboard-data" }, data_stats);
     await api(req, res);
