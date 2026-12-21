@@ -1,10 +1,8 @@
-## Aloha, I'm Aivaras & I 💛 code. <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/0f185f26-35f8-4d7a-8768-bc52350e5e58"><img src="https://media.giphy.com/media/bcKmIWkUMCjVm/giphy.gif" width="200" align="right"></picture>
+## Aloha, I'm Aivaras & I 💛 code. <picture><source srcset="https://github.com/user-attachments/assets/3ca8c924-bc57-4e34-adf8-4545b99607da"><img src="https://github.com/user-attachments/assets/3ca8c924-bc57-4e34-adf8-4545b99607da" width="220" align="right"></picture>
 - 👨🏻‍💻 On a journey to write code that helps, not just runs
 - 🦖 5 years of writing software across finance and order management
 - ☕ Currently at Telia, keeping legacy Java systems alive
 - ⚡ I have trust issues with people who write SQL in lowercase 😵
-
-<hr>
 
 <p align="center">
   <picture>
@@ -12,8 +10,6 @@
     <img width="900" alt="Runtime Tracks and Ego Stats — Spotify playback and GitHub activity" src="https://saltanovas-spotify.vercel.app/api/spotify?layout=profile&amp;theme=light">
   </picture>
 </p>
-
-<hr>
 
 <p align="center">
   <i>Always code as if the person who ends up maintaining your code is a violent psychopath who knows where you live <br> - John F. Woods, September 1991</i>
