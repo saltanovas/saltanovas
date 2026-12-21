@@ -4,6 +4,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from random import Random
 
 import requests
 from dotenv import load_dotenv
@@ -13,12 +14,14 @@ from flask import Flask, Response, render_template, request
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from libs.spotify.artwork import artwork
+from libs.spotify.artwork import accent_color, artwork
 from libs.spotify.client import SpotifyClient
+from libs.spotify.pinboard import PinboardCache
 from libs.spotify.playback import Playback, metadata, playback
 
 load_dotenv()
 app = Flask(__name__)
+pinboard = PinboardCache()
 client = SpotifyClient(
     os.getenv("SPOTIFY_CLIENT_ID"),
     os.getenv("SPOTIFY_SECRET_ID"),
@@ -30,18 +33,25 @@ INVALID_XML = re.compile(
 )
 
 
-def render_card(state, theme):
+def render_card(state, theme, combined=False):
     fields = {
         key: INVALID_XML.sub("", value or "")
         for key, value in metadata(state.item).items()
     }
+    cover = artwork(state)
+    # A stable decorative waveform for each track, independent of the cache.
+    rng = Random(fields["songName"] + fields["artistName"])
+    bars = [rng.randrange(7, 37) for _ in range(60)] if state.playing else []
     return render_template(
         "spotify.html.j2",
         theme=theme,
+        combined=combined,
+        board=pinboard.get() if combined else None,
         status=state.status,
-        barCount=60 if state.playing else 0,
+        bars=bars,
+        accent=accent_color(cover["barPalette"], theme == "dark"),
         **fields,
-        **artwork(state),
+        **cover,
     )
 
 
@@ -57,7 +67,7 @@ def catch_all(path):
         state = Playback({}, "Playback unavailable")
         cache = "no-store"
     return Response(
-        render_card(state, theme),
+        render_card(state, theme, combined=request.args.get("layout") == "profile"),
         mimetype="image/svg+xml",
         headers={"Cache-Control": cache},
     )

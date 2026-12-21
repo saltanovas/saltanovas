@@ -30,3 +30,11 @@ Open [the local card](http://127.0.0.1:5001/api/spotify). Run `.venv/bin/python 
 Set the Vercel project root to `spotify-readme`. The WSGI entry point for Gunicorn is `api.spotify:app`. The template at `api/templates/spotify.html.j2` handles both themes. Shared caches may reuse a successful card for 20 seconds. GitHub may also cache the embedded image.
 
 The client in `libs/spotify/client.py` handles authorization. Playback selection lives in `playback.py` and cover processing in `artwork.py`. A paused track keeps its own title. With no active item the card uses recent history. If a track lacks artwork the disco ball animates only during playback.
+
+## Combined profile image
+
+Use `/api/spotify?layout=profile&theme=light` or `theme=dark` to draw both cards in one SVG. Without `layout=profile` the endpoint still serves the standalone player.
+
+Deploy the GitHub stats project first. Its `/api?username=saltanovas&include_all_commits=true&layout=pinboard-data` endpoint serves the cached, theme-independent dot positions and counts. For a preview, set `GITHUB_STATS_URL` in the Spotify project to the public stats preview URL ending in `/api`, then deploy Spotify. The default points to production. No GitHub token is needed in Spotify.
+
+The player computes one accent per response. A warm worker reuses the board for an hour. On a stats error it keeps the last board, or shows an unavailable message on a cold start, and retries after a minute.

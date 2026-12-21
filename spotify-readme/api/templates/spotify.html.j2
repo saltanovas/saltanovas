@@ -1,178 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xlink="http://www.w3.org/1999/xlink"
-     viewBox="0 0 480 85">
-    <foreignObject width="100%" height="100%">
-        <div xmlns="http://www.w3.org/1999/xhtml" class="container">
-            <style>
-                a {
-                    text-decoration: none;
-                }
-
-                div {
-                    font-size: 1em;
-                    font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial,
-                        sans-serif, Apple Color Emoji, Segoe UI Emoji;
-                }
-
-                /* Layout Utilities */
-                .d-flex {
-                    display: flex;
-                }
-
-                .flex-column {
-                    flex-direction: column;
-                }
-
-                .align-items-center {
-                    align-items: center;
-                }
-
-                .justify-content-center {
-                    justify-content: center;
-                }
-
-                .mr-3 {
-                    margin-right: 1rem;
-                }
-
-                .text-muted-light {
-                    color: #6c757d;
-                }
-
-                .text-muted-dark {
-                    color: #adb5bd;
-                }
-
-                .text-muted-light, .text-muted-dark {
-                    font-size: 0.85em;
-                    letter-spacing: 0.01em;
-                    line-height: 1.3;
-                }
-
-                .text-dark {
-                    color: #212529;
-                }
-
-                .text-white {
-                    color: #ffffff;
-                }
-
-                .text-decoration-none {
-                    text-decoration: none;
-                }
-
-                .fw-semibold {
-                    font-weight: 600;
-                    font-size: 0.95em;
-                    letter-spacing: -0.02em; /* Tighter letter spacing for modern look */
-                    line-height: 1.2;
-                }
-
-                .img-fluid {
-                    max-width: 100%;
-                    height: auto;
-                }
-
-                .rounded {
-                    border-radius: 0.25rem;
-                }
-
-                /* Custom */
-                .container {
-                    width: 100%;
-                    display: flex;
-                    justify-content: center;
-                }
-
-                .ellipsis {
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                    white-space: nowrap;
-                    max-width: 300px;
-                    display: block;
-                }
-
-                .cover {
-                    width: 85px;
-                    height: 85px;
-                }
-
-                #bars {
-                    display: flex;
-                    justify-content: space-around;
-                    align-items: flex-end;
-                    min-height: 47px;
-                    gap: 2px;
-                }
-
-                .bar {
-                    width: 3px;
-                    height: 3px;
-                    border-radius: 3px;
-
-                    animation-name: pulse;
-                    animation-duration: 0.9s;
-                    animation-timing-function: ease-in-out;
-                    animation-iteration-count: infinite;
-                    animation-direction: alternate;
-
-                    background: linear-gradient(90deg,
-                                    rgb({{ barPalette[0][0] }}, {{ barPalette[0][1] }}, {{ barPalette[0][2] }}) 0%,
-                                    rgb({{ barPalette[1][0] }}, {{ barPalette[1][1] }}, {{ barPalette[1][2] }}) 33%,
-                                    rgb({{ barPalette[2][0] }}, {{ barPalette[2][1] }}, {{ barPalette[2][2] }}) 66%,
-                                    rgb({{ barPalette[3][0] }}, {{ barPalette[3][1] }}, {{ barPalette[3][2] }}) 100%
-                    );
-                }
-
-                @keyframes pulse {
-                    0% {
-                        height: 3px;
-                    }
-                    100% {
-                        height: 15px;
-                    }
-                }
-
-                {% for i in range(1, barCount + 1) %}
-                  .bar:nth-child({{ i }}) {
-                    background-size: calc({{ barCount }} * 100%) 100%;
-                    background-position: calc({{ i }} / {{ barCount }} * 100%) 0;
-                    animation-duration: {{ range(500, 1000) | random }}ms;
-                    animation-timing-function: cubic-bezier(
-                      {{ ((range(0, 100) | random) / 100) | round(2) }},
-                      {{ ((range(0, 200) | random) / 100) | round(2) }},
-                      {{ ((range(0, 100) | random) / 100) | round(2) }},
-                      {{ ((range(0, 200) | random) / 100) | round(2) }}
-                    );
-                  }
-                {%- endfor %}
-            </style>
-            <div class="d-flex align-items-center">
-                <!-- Cover Image -->
-                <div class="mr-3 d-flex align-items-center">
-                    <a {% if songURI %}href="{{ songURI | e }}"{% endif %} style="line-height: 0;">
-                        <img src="data:{{ imageType }};base64,{{ image }}" class="cover img-fluid rounded"></img>
-                    </a>
-                </div>
-                <!-- Song Info -->
-                <div class="d-flex flex-column justify-content-center align-items-center">
-                    <a {% if songURI %}href="{{ songURI | e }}"{% endif %} class="text-decoration-none">
-                        <div class="fw-semibold {{ 'text-white' if theme == 'dark' else 'text-dark' }} ellipsis">{{ songName | e }}</div>
-                    </a>
-                    <a {% if artistURI %}href="{{ artistURI | e }}"{% endif %} class="text-decoration-none">
-                        <div class="{{ 'text-muted-dark' if theme == 'dark' else 'text-muted-light' }} ellipsis">{{ artistName | e }}</div>
-                    </a>
-                    {% if status %}
-                    <div class="{{ 'text-white' if theme == 'dark' else 'text-dark' }}">{{ status }}</div>
-                    {% else %}
-                    <div id="bars">
-                        {%- for i in range(barCount) %}
-                            <div class="bar"></div>
-                        {%- endfor %}
-                    </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </foreignObject>
+{% set dark = theme == 'dark' -%}
+{% set surface = '#10151d' if dark else '#ffffff' -%}
+{% set ink = '#f0f4fa' if dark else '#191d24' -%}
+{% set muted = '#c6d0dc' if dark else '#43505e' -%}
+{% set width = 1640 if combined else 800 -%}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="{{ width }}" height="216" viewBox="0 0 {{ width }} 216" role="img" aria-labelledby="title{{ ' stats-title' if combined }}">
+  <title id="title">{{ status or 'Now playing' }} · {{ songName | e }}{% if artistName %} — {{ artistName | e }}{% endif %}</title>
+  <defs>
+    <linearGradient id="wash" x2="1" y2=".35">
+      <stop stop-color="{{ accent }}" stop-opacity=".14"/>
+      <stop offset=".56" stop-color="{{ accent }}" stop-opacity=".075"/>
+      <stop offset="1" stop-color="{{ accent }}" stop-opacity=".035"/>
+    </linearGradient>
+    <linearGradient id="vinyl" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#101012"/><stop offset=".32" stop-color="#414049"/>
+      <stop offset=".54" stop-color="#141419"/><stop offset=".83" stop-color="#29282e"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <clipPath id="sleeve"><rect x="26" y="24" width="168" height="168" rx="6"/></clipPath>
+  </defs>
+  <style>
+    text {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif}
+    .caption {font: bold 19px "SFMono-Regular", Consolas, monospace; letter-spacing: 1px; text-transform: uppercase}
+    .info {font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif}
+    .info div {white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+    .info .song {font-size:34px; line-height:45px; font-weight:700; letter-spacing:-1px; color:{{ ink }}}
+    .info .long {font-size:22px; line-height:26px; letter-spacing:-.4px; white-space:normal;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere}
+    {% if bars %}
+    @media (prefers-reduced-motion: no-preference) {
+      .record {transform-origin: 0 0; animation: spin 5s linear infinite}
+      .bar {transform-origin: center; transform-box: fill-box; animation: meter 1s ease-in-out infinite alternate}
+    }
+    @keyframes spin {to {transform:rotate(360deg)}}
+    @keyframes meter {from {transform:scaleY(.28)} to {transform:scaleY(1)}}
+    {% endif %}
+  </style>
+  <rect x=".5" y=".5" width="799" height="215" rx="20" class="surface" fill="{{ surface }}"/>
+  <rect x=".5" y=".5" width="799" height="215" rx="20" fill="url(#wash)" stroke="{{ accent }}" stroke-opacity=".18"/>
+  <g transform="translate(193 108)">
+    <circle r="82" fill="url(#vinyl)" stroke="#85858c" stroke-opacity=".55"/>
+    {% for radius in range(34,81,3) %}
+    <circle r="{{ radius }}" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width=".8"/>
+    {% endfor %}
+    <g class="record">
+      <path d="M-19 -78 A80 80 0 0 1 11 -79 L4 -32 A32 32 0 0 0 -7 -31 Z
+               M-6 80 A80 80 0 0 1 -32 73 L-13 30 A32 32 0 0 0 -2 32 Z" fill="white" opacity=".085"/>
+      <circle r="29" fill="{{ accent }}"/>
+      <circle r="24" fill="none" stroke="#fff" stroke-opacity=".6" stroke-dasharray="1 3"/>
+      <path d="M-15 -11 Q0 -23 15 -11" fill="none" stroke="{{ '#141419' if dark else '#fff' }}" stroke-width="4"/>
+      <circle cy="16" r="2.5" fill="{{ '#141419' if dark else '#fff' }}"/>
+    </g>
+    <circle r="4" fill="#121217" stroke="#fff" stroke-opacity=".4"/>
+  </g>
+  <rect x="28" y="28" width="169" height="168" rx="6" fill="#000" opacity=".17"/>
+  <rect x="26" y="24" width="168" height="168" rx="6" fill="#101214"/>
+  <image x="26" y="24" width="168" height="168" clip-path="url(#sleeve)" preserveAspectRatio="xMidYMid slice"
+         xlink:href="data:{{ imageType }};base64,{{ image }}"/>
+  <g fill="{{ accent }}">
+    <text class="caption" x="306" y="47">RUNTIME TRACKS</text>
+    <text class="caption" x="771" y="47" text-anchor="end">{{ '● ' if bars else '' }}{{ status or 'Now playing' }}</text>
+  </g>
+  <foreignObject x="304" y="61" width="468" height="87">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="info">
+      <div class="song{{ ' long' if songName|length > 25 else '' }}">{{ songName | e }}</div>
+      <div style="font-size:26px;line-height:32px;color:{{ muted }}">{{ artistName | e }}</div>
+    </div>
+  </foreignObject>
+  <g fill="{{ accent }}">
+    {% for height in bars %}
+    <rect class="bar" x="{{ 306 + loop.index0 * 7.8 }}" y="{{ 171 - height / 2 }}" width="4.3" height="{{ height }}" rx="2.15"
+          style="animation-duration:{{ 480 + height * 13 }}ms;animation-delay:-{{ (loop.index * 137) % 970 }}ms"/>
+    {% else %}
+    <path d="M308 171H768" stroke="{{ accent }}" stroke-opacity=".4" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round"/>
+    {% endfor %}
+  </g>
+  {% if combined %}{% include 'pinboard.svg.j2' %}{% endif %}
 </svg>
