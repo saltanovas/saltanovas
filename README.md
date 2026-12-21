@@ -2,7 +2,7 @@
 - 👨🏻‍💻 On a journey to write code that helps, not just runs
 - 🦖 5 years of writing software across finance and order management
 - ☕ Currently at Telia, keeping legacy Java systems alive
-- ⚡ I have trust issues with people who write SQL in lowercase 😵
+- 🥀 I have trust issues with people who write SQL in lowercase
 
 <p align="center">
   <picture>
