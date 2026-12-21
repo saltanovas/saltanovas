@@ -1,4 +1,4 @@
-from base import SpotifyException
+from .base import SpotifyException
 from dataclasses import dataclass
 from typing import Optional
 

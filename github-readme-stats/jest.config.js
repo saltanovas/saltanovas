@@ -1,4 +1,5 @@
 export default {
+  setupFiles: ["<rootDir>/tests/setupTokens.js"],
   clearMocks: true,
   transform: {},
   testEnvironment: "jsdom",

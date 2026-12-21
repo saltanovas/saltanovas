@@ -177,6 +177,14 @@ describe("Test fetchStats", () => {
     );
   });
 
+  it("accepts a user with zero commits", async () => {
+    mock
+      .onGet("https://api.github.com/search/commits?q=author:anuraghazra")
+      .reply(200, { total_count: 0 });
+    const stats = await fetchStats("anuraghazra", true);
+    expect(stats.totalCommits).toBe(0);
+  });
+
   it("should fetch total commits", async () => {
     mock
       .onGet("https://api.github.com/search/commits?q=author:anuraghazra")

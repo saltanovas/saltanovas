@@ -195,7 +195,7 @@ const totalCommitsFetcher = async (username) => {
   }
 
   const totalCount = res.data.total_count;
-  if (!totalCount || isNaN(totalCount)) {
+  if (!Number.isSafeInteger(totalCount) || totalCount < 0) {
     throw new CustomError(
       "Could not fetch total commits.",
       CustomError.GITHUB_REST_API_ERROR,
@@ -286,7 +286,7 @@ const fetchStats = async (
   }
 
   stats.totalPRs = user.pullRequests.totalCount;
-  if (include_merged_pull_requests) {
+  if (include_merged_pull_requests && stats.totalPRs > 0) {
     stats.totalPRsMerged = user.mergedPullRequests.totalCount;
     stats.mergedPRsPercentage =
       (user.mergedPullRequests.totalCount / user.pullRequests.totalCount) * 100;
