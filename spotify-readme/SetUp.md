@@ -37,4 +37,4 @@ Use `/api/spotify?layout=profile&theme=light` or `theme=dark` to draw both cards
 
 Deploy the GitHub stats project first. Its `/api?username=saltanovas&include_all_commits=true&layout=pinboard-data` endpoint serves the cached, theme-independent dot positions and counts. For a preview, set `GITHUB_STATS_URL` in the Spotify project to the public stats preview URL ending in `/api`, then deploy Spotify. The default points to production. No GitHub token is needed in Spotify.
 
-The player computes one accent per response. A warm worker reuses the board for an hour. On a stats error it keeps the last board, or shows an unavailable message on a cold start, and retries after a minute.
+The player computes one accent per response. A warm worker reuses the board for an hour. Stats load in parallel with Spotify. On a transient network failure or HTTP 502–504, the client can retry once. If a refresh fails, the worker keeps its last successful board and retries after a minute. Without a saved board it serves an uncached fallback and permits another attempt after five seconds.

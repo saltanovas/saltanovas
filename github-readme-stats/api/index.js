@@ -129,6 +129,16 @@ export default async (req, res) => {
       }),
     );
   } catch (err) {
+    // The profile consumes JSON. An SVG error with status 200 would poison
+    // the data cache and mask a successful revalidation.
+    if (req.query.layout === "pinboard-data") {
+      res.statusCode = 503;
+      res.setHeader("Content-Type", "application/json");
+      res.setHeader("Cache-Control", "no-store");
+      return res.send(
+        JSON.stringify({ error: "Stats temporarily unavailable" }),
+      );
+    }
     res.setHeader(
       "Cache-Control",
       `max-age=${CONSTANTS.ERROR_CACHE_SECONDS / 2}, s-maxage=${

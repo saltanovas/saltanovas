@@ -11,19 +11,43 @@ STATS_URL = os.getenv(
     "GITHUB_STATS_URL", "https://saltanovas-github-stats.vercel.app/api"
 )
 logger = logging.getLogger(__name__)
+BOARD_BUDGET = 8
+
+
+def _request_board():
+    # A cold stats invocation can take several seconds. Allow a second
+    # attempt on a transient failure, within one shared time budget.
+    deadline = monotonic() + BOARD_BUDGET
+    for attempt in range(2):
+        remaining = deadline - monotonic()
+        try:
+            response = requests.get(
+                STATS_URL,
+                params={
+                    "username": "saltanovas",
+                    "include_all_commits": "true",
+                    "layout": "pinboard-data",
+                },
+                timeout=(min(2, remaining), min(6, remaining)),
+            )
+            response.raise_for_status()
+            return response
+        except (
+            requests.Timeout,
+            requests.ConnectionError,
+            requests.HTTPError,
+        ) as error:
+            if isinstance(error, requests.HTTPError) and (
+                error.response is None
+                or error.response.status_code not in (502, 503, 504)
+            ):
+                raise
+            if attempt or deadline - monotonic() < 1:
+                raise
 
 
 def fetch_board():
-    response = requests.get(
-        STATS_URL,
-        params={
-            "username": "saltanovas",
-            "include_all_commits": "true",
-            "layout": "pinboard-data",
-        },
-        timeout=3,
-    )
-    response.raise_for_status()
+    response = _request_board()
     data = response.json()
     # Only numbers and known labels are allowed into the SVG geometry.
     cells = data["cells"]
@@ -66,5 +90,5 @@ class PinboardCache:
                     logger.warning(
                         "GitHub stats unavailable (%s)", type(error).__name__
                     )
-                    self.refresh_at = monotonic() + 60
+                    self.refresh_at = monotonic() + (60 if self.board else 5)
             return self.board
