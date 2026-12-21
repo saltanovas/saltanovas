@@ -18,11 +18,3 @@
 <p align="center">
   <i>Always code as if the person who ends up maintaining your code is a violent psychopath who knows where you live <br> - John F. Woods, September 1991</i>
 </p>
-
-<p align="center">
-  <a href="https://github.com/saltanovas?tab=repositories"><kbd>Repositories</kbd></a>
-  &nbsp; · &nbsp;
-  <a href="https://www.linkedin.com/in/aivaras-%C5%A1altanovas-b813371a3/"><kbd>LinkedIn</kbd></a>
-  &nbsp; · &nbsp;
-  <a href="mailto:zumbass@gmail.com"><kbd>Email me</kbd></a>
-</p>
