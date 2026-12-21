@@ -151,7 +151,7 @@
                 <!-- Cover Image -->
                 <div class="mr-3 d-flex align-items-center">
                     <a {% if songURI %}href="{{ songURI | e }}"{% endif %} style="line-height: 0;">
-                        <img src="data:image/png;base64,{{ image }}" class="cover img-fluid rounded"></img>
+                        <img src="data:image/{{ imageType }};base64,{{ image }}" class="cover img-fluid rounded"></img>
                     </a>
                 </div>
                 <!-- Song Info -->
