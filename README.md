@@ -4,9 +4,12 @@
 - 🌱 Recently switched to Golang after a 3-year romance with Kotlin & Java  
 - ⚡ Fun fact: I don’t trust people who don’t write SQL queries in uppercase 😵
 
-| 🎧 Runtime Tracks | 😤 Ego Stats™ |
-|:-----------------:|:------------:|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="https://saltanovas-spotify.vercel.app/api/spotify?theme=dark"><img src="https://saltanovas-spotify.vercel.app/api/spotify?theme=light" alt="Spotify Now Playing" width="450"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://saltanovas-github-stats.vercel.app/api?username=saltanovas&show_icons=true&hide_title=true&hide_border=true&hide=contribs&include_all_commits=true&bg_color=00000000&title_color=FF8C42&icon_color=FFB74D&text_color=D7CCC8&ring_color=FF8C42"><img alt="" src="https://saltanovas-github-stats.vercel.app/api?username=saltanovas&show_icons=true&hide_title=true&hide_border=true&hide=contribs&include_all_commits=true&bg_color=00000000&title_color=8D4004&icon_color=D2691E&text_color=5D4037&ring_color=8D4004"></picture> |
+<hr>
+
+<p align="center">
+    <source media="(prefers-color-scheme: dark)" srcset="https://saltanovas-spotify.vercel.app/api/spotify?layout=profile&amp;theme=dark">
+    <img width="900" alt="Runtime Tracks and Ego Stats — Spotify playback and GitHub activity" src="https://saltanovas-spotify.vercel.app/api/spotify?layout=profile&amp;theme=light">
+</p>
 
 <hr>
 
